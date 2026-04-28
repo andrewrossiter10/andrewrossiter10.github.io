@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andrew Rossiter — Ocean & Naval Architectural Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --deep: #0d1f3c;
+      --ocean: #1a3a5c;
+      --wave: #1e5f8e;
+      --accent: #4eb5e5;
+      --gold: #c9a84c;
+      --light: #e8eef4;
+      --muted: #8a9bb0;
+      --white: #f5f9fc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(78, 181, 229, 0.1);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(30, 95, 142, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(78, 181, 229, 0.08) 0%, transparent 50%);
+    }
+
+    /* Animated wave lines */
+    .wave-lines {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .wave-lines svg {
+      position: absolute; bottom: 0; left: 0; width: 100%; opacity: 0.07;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-name span { color: var(--accent); }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(78,181,229,0.4);
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(78,181,229,0.08); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute; right: 4rem; bottom: 4rem;
+      display: flex; flex-direction: column; gap: 2rem; z-index: 2;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 4rem; }
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+    .divider {
+      width: 3rem; height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--deep); }
+    .exp-grid { display: flex; flex-direction: column; gap: 0; max-width: 900px; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 180px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(78,181,229,0.15);
+    }
+    .exp-item:first-child { padding-top: 0; }
+
+    .exp-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      padding-top: 0.2rem;
+      text-align: right;
+      padding-right: 2rem;
+    }
+    .exp-body { padding-left: 2rem; }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .exp-company {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--navy); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+    }
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(78,181,229,0.12);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .skill-card:hover {
+      background: rgba(78,181,229,0.05);
+      border-color: rgba(78,181,229,0.3);
+      transform: translateY(-3px);
+    }
+    .skill-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--light);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--deep); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(78,181,229,0.1);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover::after { transform: scaleX(1); }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(78,181,229,0.25); }
+
+    .project-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* EDUCATION */
+    #education { background: var(--navy); }
+    .edu-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(78,181,229,0.12);
+      border-radius: 4px;
+      padding: 2.5rem;
+      max-width: 600px;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .edu-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .edu-school {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .edu-details {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ACHIEVEMENTS */
+    .achievements-row {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-top: 2rem;
+      max-width: 800px;
+    }
+    .achievement-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--light);
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--deep);
+      text-align: center;
+    }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap; margin-top: 2.5rem;
+    }
+    .contact-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: color 0.3s;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2px;
+    }
+    .contact-link:hover { color: var(--accent); border-color: rgba(78,181,229,0.3); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 7rem 1.5rem 10rem; }
+      .hero-stats { right: 1.5rem; bottom: 2rem; flex-direction: row; gap: 1.5rem; }
+      .stat { text-align: left; }
+      section { padding: 4rem 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-item::before { display: none; }
+      .exp-date { text-align: left; padding-right: 0; margin-bottom: 0.5rem; }
+      .exp-body { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AR / Engineer</div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="wave-lines">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="none" stroke="#4eb5e5" stroke-width="1.5"
+          d="M0,160 C360,260 720,60 1080,160 C1260,210 1380,140 1440,160"/>
+        <path fill="none" stroke="#4eb5e5" stroke-width="1"
+          d="M0,200 C300,120 700,280 1080,200 C1260,160 1380,220 1440,200"/>
+        <path fill="none" stroke="#c9a84c" stroke-width="0.8"
+          d="M0,240 C400,180 800,300 1200,240 C1320,220 1400,250 1440,240"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag">// Ocean &amp; Naval Architectural Engineering</p>
+      <h1 class="hero-name">Andrew<br/><span>Rossiter</span></h1>
+      <p class="hero-title">Senior Co-op Engineering Student · Class of 2027</p>
+      <p class="hero-desc">
+        Bridging the gap between ocean dynamics and engineering precision.
+        Experienced in subsea lifting analysis, offshore operations, structural design,
+        and hydrodynamic modelling — from St. John's to Houston, Aberdeen, and Ottawa.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="mailto:asrossiter@mun.ca" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Co-ops Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Countries Worked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">42K</div>
+        <div class="stat-label">Marathon Finisher</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-tag reveal">// 01 — Professional Experience</p>
+    <h2 class="section-title reveal">Where I've<br/>Made an Impact</h2>
+    <div class="divider reveal"></div>
+
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Jan 2026<br/>— Present</div>
+        <div class="exp-body">
+          <div class="exp-role">Analysis Engineering Student</div>
+          <div class="exp-company">DOF Subsea · St. John's, NL</div>
+          <ul class="exp-bullets">
+            <li>Static and dynamic analyses for mooring chain replacement, installation, and subsea equipment splash zone deployment using OrcaFlex.</li>
+            <li>Developed Python tools to automate pre and post-processing of batch simulations.</li>
+            <li>Built dynamic models in OrcaFlex for subsea lifting operations including inline tensioners, PLEMs, and rigid spools.</li>
+            <li>Performed lift calculations in Excel per class regulations, incorporating crane tip motions to assess dynamic loads.</li>
+            <li>Offshore rotation supporting subsea ROV inspection operations and mobilization of subsea equipment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">May – Aug<br/>2025</div>
+        <div class="exp-body">
+          <div class="exp-role">Naval Architectural Engineering Student</div>
+          <div class="exp-company">Exmar Offshore Company · Houston, USA</div>
+          <ul class="exp-bullets">
+            <li>Prepared and presented monthly weight board meetings ensuring accuracy and client compliance.</li>
+            <li>Delivered monthly EPC and Non-EPC weight control reports to clients supporting key decision-making processes.</li>
+            <li>Conducted safety risk analysis using Monte Carlo Simulations.</li>
+            <li>Created meshes in Rhino3D to perform hydrodynamic load analysis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Aug – Dec<br/>2024</div>
+        <div class="exp-body">
+          <div class="exp-role">Asset Integrity Engineering Student</div>
+          <div class="exp-company">Marine Technical Limits Ltd · Aberdeen, Scotland</div>
+          <ul class="exp-bullets">
+            <li>Created detailed 2D structural drawings and 3D models of SeaRose and Terra Nova FPSO cargo and ballast tanks.</li>
+            <li>Rotation to Belfast with inspection, maintenance, and repair team to conduct FPSO tank inspections.</li>
+            <li>Analyzed structural drawings and inspection data to identify cracks and stress points using Integrity Management software.</li>
+            <li>Gained practical experience in welding, plasma cutting, gouging, and ship structures.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Jan – Apr<br/>2024</div>
+        <div class="exp-body">
+          <div class="exp-role">Naval Architectural Engineering Student</div>
+          <div class="exp-company">Canadian Coast Guard · Ottawa, ON</div>
+          <ul class="exp-bullets">
+            <li>Conducted an inclining experiment on a MSPV; determined stability characteristics using GHS and Excel.</li>
+            <li>Developed an Excel Macro database using VBA to automate weight management tracking.</li>
+            <li>Performed stability analysis on weight management vessels using GHS.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-tag reveal">// 02 — Technical Skills</p>
+    <h2 class="section-title reveal">Tools &amp;<br/>Capabilities</h2>
+    <div class="divider reveal"></div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-title">CAD &amp; Engineering Software</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OrcaFlex</span>
+          <span class="skill-tag">ANSYS</span>
+          <span class="skill-tag">WAMIT</span>
+          <span class="skill-tag">GHS</span>
+          <span class="skill-tag">Fusion360</span>
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">SolidWorks</span>
+          <span class="skill-tag">Rhino3D</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Programming &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">VBA</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Engineering Disciplines</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Subsea Lifting</span>
+          <span class="skill-tag">Hydrodynamics</span>
+          <span class="skill-tag">Weight Control</span>
+          <span class="skill-tag">Structural Analysis</span>
+          <span class="skill-tag">Stability Analysis</span>
+          <span class="skill-tag">Mooring Analysis</span>
+          <span class="skill-tag">Asset Integrity</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Technical Writing</span>
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Time Management</span>
+          <span class="skill-tag">Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-tag reveal">// 03 — Academic Projects</p>
+    <h2 class="section-title reveal">Engineering<br/>Projects</h2>
+    <div class="divider reveal"></div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-date">Sep – Dec 2025</div>
+        <div class="project-title">Structural Design — Ice-Class Propeller</div>
+        <div class="project-desc">Structural analysis using ANSYS of a B-series propeller for ice-class applications, evaluating blade stresses under ice-induced loading conditions.</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-date">Sep – Dec 2025</div>
+        <div class="project-title">Control Systems — Model Tugboat Steering</div>
+        <div class="project-desc">Developed a closed-loop steering control system using sensor feedback and proportional control to regulate steering of a model tugboat.</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-date">Jan – Apr 2025</div>
+        <div class="project-title">Propulsion Design — Wake-Adapted Propeller</div>
+        <div class="project-desc">Designed a wake-adapted propeller applying principles of hydrodynamics, lifting-line theory, and fluid mechanics for optimized marine propulsion performance.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-tag reveal">// 04 — Education &amp; Achievements</p>
+    <h2 class="section-title reveal">Academic<br/>Background</h2>
+    <div class="divider reveal"></div>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">⚓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Engineering &amp; Applied Science</div>
+        <div class="edu-school">Memorial University of Newfoundland · Co-op Program</div>
+        <div class="edu-details">
+          Ocean &amp; Naval Architectural Engineering<br/>
+          4th Year · Class of 2027 · St. John's, NL
+        </div>
+      </div>
+    </div>
+
+    <div class="achievements-row">
+      <span class="achievement-pill">🏅 Tokyo Marathon Finisher (2024)</span>
+      <span class="achievement-pill">🏊 2× Provincial Record Holder (2023)</span>
+      <span class="achievement-pill">🌍 Expatriate — Africa, 8 Years</span>
+      <span class="achievement-pill">🎓 Tech Stewardship Certificate (2023)</span>
+      <span class="achievement-pill">🏄 MUN Varsity Student Athlete</span>
+      <span class="achievement-pill">🚤 Iceberg ASV Design Team</span>
+      <span class="achievement-pill">⛵ Force7Sailing Design Team</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-tag reveal" style="text-align:center">// 05 — Get In Touch</p>
+      <h2 class="section-title reveal" style="text-align:center">Let's Connect</h2>
+      <div class="divider reveal" style="margin: 0 auto 2rem;"></div>
+      <p class="reveal" style="color:var(--muted); line-height:1.8; font-size:0.95rem;">
+        Currently based in St. John's, NL. Open to research opportunities, 
+        graduate studies, and engineering roles in the offshore and marine sectors.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:asrossiter@mun.ca" class="contact-link">
+          <span>✉</span> asrossiter@mun.ca
+        </a>
+        <a href="https://linkedin.com/in/andrewrossiter10" class="contact-link" target="_blank">
+          <span>in</span> LinkedIn
+        </a>
+        <a href="tel:+17097645774" class="contact-link">
+          <span>☎</span> +1 (709) 764-5774
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Andrew Rossiter · Ocean &amp; Naval Architectural Engineering · Memorial University of Newfoundland</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
